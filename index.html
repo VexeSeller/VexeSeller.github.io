@@ -27,7 +27,12 @@
       font-family: Outfit, "Segoe UI", sans-serif;
     }
 
-    body { overflow-x: hidden; }
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
     .glow, .spot, .grain {
       position: fixed;
@@ -224,7 +229,7 @@
 
     .skills { padding: 28px 0 8px; }
 
-    .people { padding: 42px 0 10vh; }
+    .people { padding: 42px 0 48px; }
 
     .bars {
       display: flex;
@@ -313,72 +318,72 @@
       color: #e9d5ff;
     }
 
-    .cookie {
-      position: fixed;
-      z-index: 20;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
+    .site-foot {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      width: 100%;
+      border-top: 1px solid rgba(221, 190, 255, 0.28);
+      background: rgba(8, 4, 16, 0.92);
+      backdrop-filter: blur(18px);
+    }
+
+    .foot-bar {
+      width: min(760px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px 24px;
-      padding: 18px 20px;
-      background: rgba(10, 6, 18, 0.82);
-      border: 1px solid rgba(221, 190, 255, 0.38);
-      border-radius: 20px;
-      backdrop-filter: blur(22px);
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .cookie[hidden] { display: none; }
-
-    .cookie h2 {
-      margin: 0 0 6px;
-      font-family: Syne, sans-serif;
-      font-size: 18px;
-      letter-spacing: 0.08em;
-    }
-
-    .cookie p {
-      margin: 0;
-      max-width: 62ch;
-      color: var(--muted);
-      font-weight: 300;
-      line-height: 1.45;
-    }
-
-    .cookie-actions {
-      display: flex;
-      gap: 10px;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
     }
 
-    .cookie button {
+    .copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legal-links button,
+    .legal-links span {
       font: inherit;
-      cursor: pointer;
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    .cookie .ok {
-      color: #fff;
-      background: #6d28d9;
-      border: 1px solid rgba(221, 190, 255, 0.7);
-    }
-
-    .cookie .quiet {
       color: var(--ink);
       background: transparent;
       border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      letter-spacing: 0.06em;
     }
 
-    .cookie button:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+    .legal-links button {
+      cursor: pointer;
+    }
 
-    #privacy { margin-top: 10px; }
+    .legal-links button[aria-expanded="true"],
+    .legal-links button:hover,
+    .legal-links button:focus-visible {
+      background: rgba(58, 22, 96, 0.55);
+      border-color: rgba(221, 190, 255, 0.72);
+      outline: none;
+    }
 
-    body.has-cookie { padding-bottom: 150px; }
+    .legal-note {
+      width: min(760px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 22px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .legal-note[hidden] { display: none; }
 
     @keyframes drift {
       from { transform: translate3d(0, 0, 0) scale(1); }
@@ -408,7 +413,7 @@
       nav a .url { display: none; }
       .name { font-size: 20px; }
       .cards { grid-template-columns: 1fr; }
-      .cookie { left: 10px; right: 10px; bottom: 10px; }
+      .foot-bar, .legal-note { width: min(760px, calc(100% - 28px)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -479,17 +484,17 @@
     </div>
   </section>
 
-  <aside class="cookie" id="cookie" role="dialog" aria-label="Cookie e privacy">
-    <div>
-      <h2>Cookie · Privacy</h2>
-      <p>Niente tracciamento e niente dati venduti. Sul browser resta solo la scelta di questo avviso.</p>
-      <p id="privacy" hidden>I link escono verso Discord, YouTube, TikTok, Patreon e GitHub. Qui non si crea un account e non ci sono cookie di profilazione.</p>
+  <footer class="site-foot">
+    <div class="foot-bar">
+      <p class="copy">© 2026 Vexes</p>
+      <div class="legal-links">
+        <button type="button" id="open-cookie" aria-expanded="false" aria-controls="legal-note">Cookie</button>
+        <button type="button" id="open-privacy" aria-expanded="false" aria-controls="legal-note">Privacy</button>
+        <span>Copyright</span>
+      </div>
     </div>
-    <div class="cookie-actions">
-      <button class="quiet" type="button" id="cookie-privacy">Privacy</button>
-      <button class="ok" type="button" id="cookie-ok">Accetta</button>
-    </div>
-  </aside>
+    <p class="legal-note" id="legal-note" hidden></p>
+  </footer>
 
   <script>
     const spot = document.getElementById("spot");
@@ -500,17 +505,21 @@
       spot.style.top = event.clientY + "px";
     });
 
-    const cookie = document.getElementById("cookie");
-    const privacy = document.getElementById("privacy");
-    if (localStorage.getItem("vexes-cookie") === "1") cookie.hidden = true;
-    else document.body.classList.add("has-cookie");
-    document.getElementById("cookie-ok").addEventListener("click", () => {
-      localStorage.setItem("vexes-cookie", "1");
-      cookie.hidden = true;
-      document.body.classList.remove("has-cookie");
-    });
-    document.getElementById("cookie-privacy").addEventListener("click", () => {
-      privacy.hidden = !privacy.hidden;
+    const note = document.getElementById("legal-note");
+    const texts = {
+      cookie: "Questo sito non usa cookie di tracciamento e non vende dati. Non viene creato nessun account.",
+      privacy: "I link escono verso Discord, Patreon e GitHub. Qui non ci sono cookie di profilazione."
+    };
+    let open = "";
+    document.querySelectorAll("#open-cookie, #open-privacy").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.id === "open-cookie" ? "cookie" : "privacy";
+        open = open === key ? "" : key;
+        note.hidden = open === "";
+        note.textContent = open ? texts[open] : "";
+        document.getElementById("open-cookie").setAttribute("aria-expanded", String(open === "cookie"));
+        document.getElementById("open-privacy").setAttribute("aria-expanded", String(open === "privacy"));
+      });
     });
   </script>
 </body>
