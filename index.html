@@ -3,29 +3,301 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download</title>
+  <title>VEXES</title>
+  <meta name="description" content="Vexes — coding. GitHub, Discord, Patreon.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050308'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23a855f7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f6f1ff;
+      --muted: #c4b5fd;
+      --line: rgba(196, 165, 255, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
-      height: 100%;
-      background: #14081f;
+      min-height: 100%;
+      background: #050308;
+      color: var(--ink);
+      font-family: Outfit, "Segoe UI", sans-serif;
     }
+
     body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
+
+    .glow, .spot, .grain {
+      position: fixed;
+      pointer-events: none;
+    }
+
+    .glow {
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.72;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .glow-a {
+      width: 46vw;
+      height: 46vw;
+      min-width: 280px;
+      min-height: 280px;
+      background: #6d28d9;
+      top: -18vw;
+      left: -12vw;
+    }
+
+    .glow-b {
+      width: 40vw;
+      height: 40vw;
+      min-width: 240px;
+      min-height: 240px;
+      background: #c026d3;
+      right: -14vw;
+      bottom: -18vw;
+      animation-duration: 22s;
+      animation-delay: -8s;
+    }
+
+    .glow-c {
+      width: 24vw;
+      height: 24vw;
+      min-width: 160px;
+      min-height: 160px;
+      background: #4c1d95;
+      top: 38%;
+      left: 58%;
+      filter: blur(70px);
+      animation-duration: 14s;
+      animation-delay: -3s;
+    }
+
+    .spot {
+      z-index: 1;
+      width: 340px;
+      height: 340px;
+      margin: -170px 0 0 -170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.45), rgba(192, 132, 252, 0) 68%);
+      filter: blur(18px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.has-spot .spot { opacity: 1; }
+
+    .grain {
+      inset: 0;
+      z-index: 2;
+      opacity: 0.22;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(760px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    .kicker {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      animation: rise 1s ease both;
+    }
+
+    .mark {
+      position: relative;
+      margin: 0 0 36px;
+    }
+
+    h1, .ghost {
+      margin: 0;
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: clamp(64px, 14vw, 128px);
+      line-height: 0.86;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      position: relative;
+      animation: focus-in 1.35s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+    }
+
+    .ghost {
+      position: absolute;
+      inset: 0;
+      color: #c084fc;
+      filter: blur(26px);
+      opacity: 0.9;
+      animation: haze 6.5s ease-in-out infinite;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     a {
-      color: #d7a6ff;
-      font-family: "Segoe UI", sans-serif;
-      font-size: 42px;
+      display: grid;
+      grid-template-columns: 42px minmax(110px, 150px) 1fr auto;
+      gap: 8px 16px;
+      align-items: center;
+      padding: 18px 20px;
+      color: inherit;
+      text-decoration: none;
+      background: rgba(12, 6, 22, 0.42);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: rise 0.95s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    a:nth-child(1) { animation-delay: 0.28s; }
+    a:nth-child(2) { animation-delay: 0.42s; }
+    a:nth-child(3) { animation-delay: 0.56s; }
+
+    a:hover, a:focus-visible {
+      transform: translateY(-3px);
+      background: rgba(58, 22, 96, 0.5);
+      border-color: rgba(221, 190, 255, 0.72);
+      box-shadow: 0 16px 50px rgba(109, 40, 217, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .n, .url, .go {
+      color: var(--muted);
+    }
+
+    .n {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+    }
+
+    .name {
+      font-family: Syne, sans-serif;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      text-decoration: none;
+    }
+
+    .url {
+      font-weight: 300;
+      font-size: 15px;
+      text-align: right;
+    }
+
+    .go {
+      font-size: 18px;
+      transition: transform 0.35s ease;
+    }
+
+    a:hover .go, a:focus-visible .go {
+      transform: translate(3px, -3px);
+      color: var(--ink);
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+    }
+
+    @keyframes haze {
+      0%, 100% { filter: blur(22px); opacity: 0.72; transform: translate3d(0, 0, 0); }
+      50% { filter: blur(34px); opacity: 1; transform: translate3d(0, 6px, 0); }
+    }
+
+    @keyframes focus-in {
+      from { filter: blur(18px); opacity: 0; letter-spacing: 0.28em; }
+      to { filter: blur(0); opacity: 1; letter-spacing: 0.08em; }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; filter: blur(12px); transform: translateY(18px); }
+      to { opacity: 1; filter: blur(0); transform: none; }
+    }
+
+    @media (max-width: 680px) {
+      a {
+        grid-template-columns: 36px 1fr auto;
+        padding: 16px;
+      }
+      .url { display: none; }
+      .name { font-size: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <a href="VexesConnect.exe" download>Download</a>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="glow glow-c"></div>
+  <div class="spot" id="spot"></div>
+  <div class="grain"></div>
+  <main>
+    <p class="kicker"><span>VexeSeller</span><span>coding</span></p>
+    <div class="mark">
+      <span class="ghost" aria-hidden="true">VEXES</span>
+      <h1>VEXES</h1>
+    </div>
+    <nav>
+      <a href="https://github.com/VexeSeller" target="_blank" rel="noopener noreferrer">
+        <span class="n">01</span>
+        <span class="name">GitHub</span>
+        <span class="url">github.com/VexeSeller</span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://discord.gg/QPME9TfeVD" target="_blank" rel="noopener noreferrer">
+        <span class="n">02</span>
+        <span class="name">Discord</span>
+        <span class="url">discord.gg/QPME9TfeVD</span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://www.patreon.com/cw/VexesSeller" target="_blank" rel="noopener noreferrer">
+        <span class="n">03</span>
+        <span class="name">Patreon</span>
+        <span class="url">patreon.com/VexesSeller</span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </main>
+  <script>
+    const spot = document.getElementById("spot");
+    addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      document.body.classList.add("has-spot");
+      spot.style.left = event.clientX + "px";
+      spot.style.top = event.clientY + "px";
+    });
+  </script>
 </body>
 </html>
