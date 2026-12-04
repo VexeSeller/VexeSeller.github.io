@@ -215,44 +215,16 @@
       color: var(--ink);
     }
 
-    .skills {
+    .skills, .people {
+      position: relative;
+      z-index: 3;
       width: min(760px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 28px 0 12vh;
     }
 
-    .squares {
-      display: flex;
-      gap: 12px;
-      margin: 0 0 22px;
-    }
+    .skills { padding: 28px 0 8px; }
 
-    .sq {
-      width: 96px;
-      height: 96px;
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      text-decoration: none;
-      font-family: Syne, sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      background: rgba(12, 6, 22, 0.46);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .sq:hover, .sq:focus-visible, .sq.on {
-      transform: translateY(-3px);
-      background: rgba(58, 22, 96, 0.62);
-      border-color: rgba(221, 190, 255, 0.8);
-      box-shadow: 0 16px 40px rgba(109, 40, 217, 0.35);
-      outline: none;
-    }
+    .people { padding: 42px 0 10vh; }
 
     .bars {
       display: flex;
@@ -306,6 +278,198 @@
       from { width: 0; }
     }
 
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(12, 6, 22, 0.5);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 30%;
+      background: #000;
+      border: 1px solid rgba(221, 190, 255, 0.45);
+    }
+
+    .mark-k {
+      display: grid;
+      place-items: center;
+      font-family: Syne, sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #f6f1ff;
+      background: radial-gradient(circle at 40% 30%, #7c3aed, #1a0b2e 70%);
+    }
+
+    .status {
+      display: inline-block;
+      margin: 16px 0 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(88, 28, 135, 0.35);
+      color: #f0d9ff;
+      font-size: 13px;
+    }
+
+    .card h2 {
+      margin: 14px 0 4px;
+      font-family: Syne, sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .user, .role { margin: 0; }
+
+    .user { color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: #e9d5ff;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .role {
+      margin-top: 12px;
+      color: #e9d5ff;
+    }
+
+    .card-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .card-links a, .extra a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-links a {
+      color: #d8b4fe;
+      word-break: break-all;
+    }
+
+    .card-links a:hover, .extra a:hover { color: #fff; }
+
+    .extra {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .extra a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: rgba(12, 6, 22, 0.42);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .extra a:hover, .extra a:focus-visible {
+      transform: translateY(-3px);
+      background: rgba(58, 22, 96, 0.5);
+      border-color: rgba(221, 190, 255, 0.72);
+      outline: none;
+    }
+
+    .extra strong {
+      font-family: Syne, sans-serif;
+      font-size: 20px;
+    }
+
+    .extra span { color: var(--muted); font-weight: 300; }
+
+    .cookie {
+      position: fixed;
+      z-index: 20;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding: 18px 20px;
+      background: rgba(10, 6, 18, 0.82);
+      border: 1px solid rgba(221, 190, 255, 0.38);
+      border-radius: 20px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .cookie[hidden] { display: none; }
+
+    .cookie h2 {
+      margin: 0 0 6px;
+      font-family: Syne, sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .cookie p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.45;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cookie button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .cookie .ok {
+      color: #fff;
+      background: #6d28d9;
+      border: 1px solid rgba(221, 190, 255, 0.7);
+    }
+
+    .cookie .quiet {
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    .cookie button:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+
+    #privacy { margin-top: 10px; }
+
+    body.has-cookie { padding-bottom: 150px; }
+
     @keyframes drift {
       from { transform: translate3d(0, 0, 0) scale(1); }
       to { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
@@ -333,7 +497,9 @@
       }
       nav a .url { display: none; }
       .name { font-size: 20px; }
-      .sq { width: 84px; height: 84px; }
+      .cards { grid-template-columns: 1fr; }
+      .extra span { display: none; }
+      .cookie { left: 10px; right: 10px; bottom: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -380,10 +546,6 @@
   </header>
 
   <section class="skills">
-    <div class="squares">
-      <a class="sq on" href="./">Home</a>
-      <a class="sq" href="github.html">GitHub</a>
-    </div>
     <div class="bars">
       <div class="bar"><div class="fill" style="--level: 90%"></div><div class="bar-label"><span>Python</span><span class="lvl">90%</span></div></div>
       <div class="bar"><div class="fill" style="--level: 80%"></div><div class="bar-label"><span>HTML</span><span class="lvl">80%</span></div></div>
@@ -392,6 +554,55 @@
     </div>
   </section>
 
+  <section class="people">
+    <p class="kicker"><span>Discord</span><span>profili</span></p>
+    <div class="cards">
+      <article class="card">
+        <img class="avatar" src="media/mark.jpg" alt="Logo Vexes">
+        <h2>! Vexes</h2>
+        <p class="user">kaappass</p>
+        <p class="role">Vexes C.E.O</p>
+        <div class="card-links">
+          <a href="https://discord.gg/QPME9TfeVD" target="_blank" rel="noopener noreferrer">discord.gg/QPME9TfeVD</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="avatar mark-k" aria-hidden="true">K</div>
+        <p class="status">astral.exe X kappa</p>
+        <h2>! Kappa v1</h2>
+        <p class="user">kaappasss <span class="badge">{\}Dev</span></p>
+        <p class="role">Boy of wintyer</p>
+        <div class="card-links">
+          <a href="https://discord.gg/SYbb9n5Tc8" target="_blank" rel="noopener noreferrer">discord.gg/SYbb9n5Tc8</a>
+          <a href="https://www.youtube.com/@kaappasss" target="_blank" rel="noopener noreferrer">youtube.com/@kaappasss</a>
+          <a href="https://www.tiktok.com/@kaappasss" target="_blank" rel="noopener noreferrer">tiktok.com/@kaappasss</a>
+        </div>
+      </article>
+    </div>
+    <div class="extra">
+      <a href="https://www.youtube.com/@kaappasss" target="_blank" rel="noopener noreferrer">
+        <strong>YouTube</strong>
+        <span>youtube.com/@kaappasss</span>
+      </a>
+      <a href="https://www.tiktok.com/@kaappasss" target="_blank" rel="noopener noreferrer">
+        <strong>TikTok</strong>
+        <span>tiktok.com/@kaappasss</span>
+      </a>
+    </div>
+  </section>
+
+  <aside class="cookie" id="cookie" role="dialog" aria-label="Cookie e privacy">
+    <div>
+      <h2>Cookie · Privacy</h2>
+      <p>Niente tracciamento e niente dati venduti. Sul browser resta solo la scelta di questo avviso.</p>
+      <p id="privacy" hidden>I link escono verso Discord, YouTube, TikTok, Patreon e GitHub. Qui non si crea un account e non ci sono cookie di profilazione.</p>
+    </div>
+    <div class="cookie-actions">
+      <button class="quiet" type="button" id="cookie-privacy">Privacy</button>
+      <button class="ok" type="button" id="cookie-ok">Accetta</button>
+    </div>
+  </aside>
+
   <script>
     const spot = document.getElementById("spot");
     addEventListener("pointermove", (event) => {
@@ -399,6 +610,19 @@
       document.body.classList.add("has-spot");
       spot.style.left = event.clientX + "px";
       spot.style.top = event.clientY + "px";
+    });
+
+    const cookie = document.getElementById("cookie");
+    const privacy = document.getElementById("privacy");
+    if (localStorage.getItem("vexes-cookie") === "1") cookie.hidden = true;
+    else document.body.classList.add("has-cookie");
+    document.getElementById("cookie-ok").addEventListener("click", () => {
+      localStorage.setItem("vexes-cookie", "1");
+      cookie.hidden = true;
+      document.body.classList.remove("has-cookie");
+    });
+    document.getElementById("cookie-privacy").addEventListener("click", () => {
+      privacy.hidden = !privacy.hidden;
     });
   </script>
 </body>
