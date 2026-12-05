@@ -323,64 +323,50 @@
       z-index: 3;
       margin-top: auto;
       width: 100%;
-      border-top: 1px solid rgba(221, 190, 255, 0.28);
-      background: rgba(8, 4, 16, 0.92);
-      backdrop-filter: blur(18px);
-    }
-
-    .foot-bar {
-      width: min(760px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 22px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px 24px;
+      padding: 54px 28px 64px;
+      background: #000;
+      text-align: center;
     }
 
     .copy {
       margin: 0;
-      color: var(--muted);
+      color: #d0d0d0;
       font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
     }
 
-    .legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .fine {
+      max-width: 820px;
+      margin: 28px auto 0;
+      color: #8d8d8d;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
     }
 
-    .legal-links button,
-    .legal-links span {
+    .fine button {
       font: inherit;
-      color: var(--ink);
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
-      letter-spacing: 0.06em;
-    }
-
-    .legal-links button {
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
       cursor: pointer;
     }
 
-    .legal-links button[aria-expanded="true"],
-    .legal-links button:hover,
-    .legal-links button:focus-visible {
-      background: rgba(58, 22, 96, 0.55);
-      border-color: rgba(221, 190, 255, 0.72);
+    .fine button[aria-expanded="true"],
+    .fine button:hover,
+    .fine button:focus-visible {
+      color: #d0d0d0;
       outline: none;
     }
 
     .legal-note {
-      width: min(760px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 0 0 22px;
-      color: var(--muted);
-      font-weight: 300;
-      line-height: 1.5;
+      max-width: 820px;
+      margin: 16px auto 0;
+      color: #8d8d8d;
+      font-size: 14px;
+      line-height: 1.7;
     }
 
     .legal-note[hidden] { display: none; }
@@ -413,7 +399,7 @@
       nav a .url { display: none; }
       .name { font-size: 20px; }
       .cards { grid-template-columns: 1fr; }
-      .foot-bar, .legal-note { width: min(760px, calc(100% - 28px)); }
+      .site-foot { padding: 42px 18px 48px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -485,14 +471,13 @@
   </section>
 
   <footer class="site-foot">
-    <div class="foot-bar">
-      <p class="copy">© 2026 Vexes</p>
-      <div class="legal-links">
-        <button type="button" id="open-cookie" aria-expanded="false" aria-controls="legal-note">Cookie</button>
-        <button type="button" id="open-privacy" aria-expanded="false" aria-controls="legal-note">Privacy</button>
-        <span>Copyright</span>
-      </div>
-    </div>
+    <p class="copy">© 2026 VEXES</p>
+    <p class="fine">
+      <button type="button" id="open-cookie" aria-expanded="false" aria-controls="legal-note">Cookie</button>
+      ·
+      <button type="button" id="open-privacy" aria-expanded="false" aria-controls="legal-note">Privacy</button>
+      · Vexes is an independent project and is not affiliated with the services it links to. All trademarks and brand names belong to their respective owners.
+    </p>
     <p class="legal-note" id="legal-note" hidden></p>
   </footer>
 
